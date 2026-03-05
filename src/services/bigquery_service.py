@@ -149,7 +149,7 @@ class BigQueryService:
                 SUM(Items) as items,
                 SAFE_DIVIDE(SUM(scaled_orders), SUM(Clicks)) * 100 as conv_pct_per_order,
                 SAFE_DIVIDE(SUM(Items), SUM(Clicks)) * 100 as conv_pct_per_item
-            FROM `your-project.your_dataset.ProductPortfolio`
+            FROM `PROJECT_ID.DATASET_ID.SRC_PRODUCT_PORTFOLIO`
             WHERE 1=1
                 AND ((CM_Allocation = 'Google' AND campaign_type IS NOT NULL) OR CM_Allocation IS NULL)
                 AND Item IS NOT NULL
@@ -188,7 +188,7 @@ class BigQueryService:
             SELECT 
                 Item,
                 MAX(OrderDate) AS latest_date
-            FROM `your-project.your_dataset.ProductPortfolio`
+            FROM `PROJECT_ID.DATASET_ID.SRC_PRODUCT_PORTFOLIO`
             WHERE Region = '{region_modified}'
                 AND ProductType = '{product}'
                 AND current_sale_price_latest IS NOT NULL
@@ -290,7 +290,7 @@ class BigQueryService:
                 -- Normalize item spec identifier (customize per your schema)
                 LOWER(ItemSpec) AS Item,
                 MAX(CAST(OrderDate AS DATE)) AS latest_date
-            FROM `your-project.your_dataset.SaleOrder_ProfitnLoss`
+            FROM `PROJECT_ID.DATASET_ID.SRC_SALES_PNL`
             WHERE CAST(OrderDate AS DATE) < CURRENT_DATE()
                 AND OrderNumber NOT LIKE '%R%'
             GROUP BY region, ProductType, Item
@@ -316,7 +316,7 @@ class BigQueryService:
                 LOWER(SO.ItemSpec) AS Item,
                 SO.TotalCOGSFinance,
                 1 AS rowss
-            FROM `your-project.your_dataset.SaleOrder_ProfitnLoss` SO
+            FROM `PROJECT_ID.DATASET_ID.SRC_SALES_PNL` SO
             INNER JOIN PnL_latest_date pld
                 -- Replace with your own WebsiteCode-to-region mapping
                 ON CASE CAST(SO.WebsiteCode AS INT64)

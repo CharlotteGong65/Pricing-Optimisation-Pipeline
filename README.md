@@ -140,12 +140,12 @@ The pipeline runs in 5 sequential steps, with an optional 6th step for BigQuery 
 
 ### BigQuery Tables
 
-**Source Tables:**
-- `<your-project>.<dataset>.ProductPortfolio` - Historical daily data
-- `<your-project>.<dataset>.SaleOrder_ProfitnLoss` - COGS data
+**Source Tables (example placeholders):**
+- `<PROJECT_ID>.<DATASET_ID>.SRC_PRODUCT_PORTFOLIO` - Historical daily data
+- `<PROJECT_ID>.<DATASET_ID>.SRC_SALES_PNL` - COGS / P&L data
 
-**Output Table:**
-- `<your-project>.<dataset>.pricing_results` - Simulation results (auto mode)
+**Output Table (example placeholder):**
+- `<PROJECT_ID>.<DATASET_ID>.PRICING_RESULTS` - Simulation results (auto mode)
 
 ## Services Reference
 

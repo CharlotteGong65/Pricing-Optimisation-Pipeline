@@ -91,14 +91,14 @@ Each service is a class with:
 - `SimulationService`: Generates Monte Carlo price samples with strict constraints
 - `MetricsService`: Applies regression predictions, calculates AOV and scores
 
-### BigQuery Tables
+### BigQuery Tables (anonymized examples)
 
-**Source Tables:**
-- `<your-project>.<dataset>.ProductPortfolio` - Historical daily data
-- `<your-project>.<dataset>.SaleOrder_ProfitnLoss` - COGS data
+**Source Tables (placeholders):**
+- `<PROJECT_ID>.<DATASET_ID>.SRC_PRODUCT_PORTFOLIO` - Historical daily data
+- `<PROJECT_ID>.<DATASET_ID>.SRC_SALES_PNL` - COGS / P&L data
 
-**Output Table:**
-- `<your-project>.<dataset>.pricing_results` - Simulation results (auto mode)
+**Output Table (placeholder):**
+- `<PROJECT_ID>.<DATASET_ID>.PRICING_RESULTS` - Simulation results (auto mode)
 
 ### Configuration Architecture
 
